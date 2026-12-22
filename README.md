@@ -60,6 +60,13 @@ Avaliar a evolução recente do volume de vendas do comércio varejista no Brasi
 
 O Ceará apresentou alta na comparação mensal, mas retração frente a outubro de 2025. Nos acumulados do ano e de 12 meses, o resultado estadual ficou acima do nacional. A leitura conjunta das métricas evita conclusões baseadas em uma única taxa.
 
+## Materiais de entrega
+
+- [Planilha de análise em Excel](excel/Analise_PMC_IBGE.xlsx) — dashboard, abas de apoio e tabelas utilizadas no estudo.
+- [Prévia do dashboard](excel/dashboard_preview.jpg) — imagem para visualização rápida da página inicial da planilha.
+
+![Prévia do dashboard da PMC](excel/dashboard_preview.jpg)
+
 ## 3. Indicadores e definições
 
 | Indicador | Definição | Leitura |
