@@ -1,0 +1,28 @@
+ranking_mensal,ranking_interanual,uf,unidade_federativa,data_referencia,variacao_mensal_ajustada_pct,diferenca_mensal_vs_brasil_pp,variacao_interanual_pct,diferenca_interanual_vs_brasil_pp,variacao_acumulada_ano_pct,variacao_ultimos_12_meses_pct,url_fonte
+1,3,AP,Amapá,2026-10-01,5.7,5.6,8.8,7.1,2.7,4.3,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+2,2,ES,Espírito Santo,2026-10-01,5.4,5.3,11.2,9.5,3.1,3.1,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+3,8,MG,Minas Gerais,2026-10-01,3.7,3.6,4.4,2.7,0.7,0.9,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+4,7,AM,Amazonas,2026-10-01,2.2,2.1,4.9,3.2,0.6,0.2,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+5,1,AC,Acre,2026-10-01,1.6,1.5,11.8,10.1,7.9,7.1,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+6,23,GO,Goiás,2026-10-01,1.5,1.4,-2.1,-3.8,0.3,0.6,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+7,21,RJ,Rio de Janeiro,2026-10-01,1.3,1.2,-1.9,-3.6,0.6,0.9,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+8,4,RR,Roraima,2026-10-01,1.2,1.1,8.1,6.4,2.9,1.7,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+9,5,DF,Distrito Federal,2026-10-01,0.6,0.5,7.5,5.8,7.8,7.4,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+10,11,PB,Paraíba,2026-10-01,0.5,0.4,2.1,0.4,2.5,2.7,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+11,6,PR,Paraná,2026-10-01,0.4,0.3,6.6,4.9,4.0,4.0,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+12,15,BA,Bahia,2026-10-01,0.3,0.2,0.6,-1.1,2.5,3.1,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+13,19,CE,Ceará,2026-10-01,0.2,0.1,-0.7,-2.4,3.0,3.2,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+14,10,SC,Santa Catarina,2026-10-01,-0.1,-0.2,3.6,1.9,4.1,4.5,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+15,24,PA,Pará,2026-10-01,-0.3,-0.4,-2.2,-3.9,-1.7,-1.4,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+16,9,MS,Mato Grosso do Sul,2026-10-01,-0.5,-0.6,4.1,2.4,3.6,3.7,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+17,17,AL,Alagoas,2026-10-01,-0.6,-0.7,0.1,-1.6,1.0,1.2,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+18,14,SP,São Paulo,2026-10-01,-0.7,-0.8,0.8,-0.9,0.4,0.2,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+19,18,PI,Piauí,2026-10-01,-0.8,-0.9,-0.5,-2.2,0.4,0.2,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+20,27,RN,Rio Grande do Norte,2026-10-01,-0.9,-1.0,-5.8,-7.5,1.3,2.4,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+21,13,RS,Rio Grande do Sul,2026-10-01,-1.0,-1.1,0.9,-0.8,0.7,0.8,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+22,16,MT,Mato Grosso,2026-10-01,-1.2,-1.3,0.6,-1.1,0.3,1.1,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+23,20,MA,Maranhão,2026-10-01,-1.6,-1.7,-1.1,-2.8,1.1,1.6,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+24,25,SE,Sergipe,2026-10-01,-2.1,-2.2,-2.6,-4.3,1.4,1.6,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+25,22,TO,Tocantins,2026-10-01,-3.4,-3.5,-1.9,-3.6,5.7,4.4,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+26,12,PE,Pernambuco,2026-10-01,-3.9,-4.0,2.1,0.4,9.0,7.9,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+27,26,RO,Rondônia,2026-10-01,-9.6,-9.7,-4.0,-5.7,3.3,4.5,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
