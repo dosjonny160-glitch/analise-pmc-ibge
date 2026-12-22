@@ -88,7 +88,7 @@ A fonte estatística primária é a Pesquisa Mensal de Comércio (PMC), do IBGE,
 - [API oficial do SIDRA](https://apisidra.ibge.gov.br/)
 - [Caderno de indicadores da PMC — outubro/2026](https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf)
 
-A série mensal histórica nacional deste snapshot foi inicialmente compilada por meio de uma interface auxiliar de consulta do SIDRA; essa procedência está registrada nas colunas de fonte e em [NOTAS_DA_FONTE.md](sources/NOTAS_DA_FONTE.md). Os indicadores nacionais e estaduais de outubro/2026 foram conferidos com o caderno oficial do IBGE. O repositório inclui script para consultar diretamente a API oficial.
+A série nacional, os indicadores nacionais e o recorte das 27 UFs são atualizados pelo script `scripts/extrair_sidra.py`, que consulta diretamente a API oficial do SIDRA (tabela 8880). O workflow `atualizar-dados-sidra.yml` executa a coleta, recalcula o resumo anual, valida o snapshot e regenera a planilha Excel e a prévia visual. A primeira referência publicada permanece outubro/2026, conforme o último período fechado configurado para este snapshot.
 
 ## 5. Estrutura do repositório
 
@@ -214,3 +214,8 @@ O código e os materiais originais deste repositório são distribuídos sob a l
 ---
 
 **Projeto independente de portfólio | Análise de Dados | Dados públicos**
+
+
+## Atualização automatizada via API oficial
+
+A base é regenerada com a API oficial do SIDRA, sem uso de espelhos de dados. O workflow verifica a cobertura nacional e estadual, compara os indicadores do snapshot com os controles oficiais e publica CSVs, planilha Excel e prévia visual somente após a validação.
