@@ -1,4 +1,4 @@
-ano,meses_observados,media_mensal_ajustada_pct,media_interanual_pct,meses_com_alta,meses_com_queda,meses_estaveis,melhor_mes,melhor_variacao_pct,pior_mes,pior_variacao_pct,tipo_periodo
+﻿ano,meses_observados,media_mensal_ajustada_pct,media_interanual_pct,meses_com_alta,meses_com_queda,meses_estaveis,melhor_mes,melhor_variacao_pct,pior_mes,pior_variacao_pct,tipo_periodo
 2021,12,-0.150,2.192,6,6,0,Maio/2021,5.3,Agosto/2021,-4.7,Ano completo
 2022,12,0.075,1.075,7,5,0,Maio/2022,2.7,Junho/2022,-2.8,Ano completo
 2023,12,0.258,1.733,7,4,1,Janeiro/2023,1.8,Maio/2023,-0.8,Ano completo

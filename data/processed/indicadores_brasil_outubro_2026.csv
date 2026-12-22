@@ -1,5 +1,5 @@
-data_referencia,indicador,valor_pct,base_comparacao,codigo_variavel_sidra,url_fonte
-2026-10-01,Variação M/M-1 com ajuste sazonal,0.1,setembro/2026,11708,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
-2026-10-01,Variação M/M-12,1.7,outubro/2025,11709,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
-2026-10-01,Variação acumulada no ano,1.7,janeiro a outubro de 2025,11710,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
-2026-10-01,Variação acumulada em 12 meses,1.7,novembro/2025 a outubro/2026 vs. 12 meses anteriores,11711,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf
+﻿data_referencia,indicador,valor_pct,base_comparacao,codigo_variavel_sidra,url_fonte,url_extracao
+2026-10-01,Variação M/M-1 com ajuste sazonal,0.1,mês anterior,11708,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf,https://apisidra.ibge.gov.br/values/t/8880/n1/1/v/11708/p/202610/c11046/56734
+2026-10-01,Variação M/M-12,1.7,mesmo mês do ano anterior,11709,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf,https://apisidra.ibge.gov.br/values/t/8880/n1/1/v/11709/p/202610/c11046/56734
+2026-10-01,Variação acumulada no ano,1.7,janeiro até o mês de referência,11710,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf,https://apisidra.ibge.gov.br/values/t/8880/n1/1/v/11710/p/202610/c11046/56734
+2026-10-01,Variação acumulada em 12 meses,1.7,últimos 12 meses,11711,https://ftp.ibge.gov.br/Comercio_e_Servicos/Pesquisa_Mensal_de_Comercio/Fasciculo_Indicadores_IBGE/pmc_202610caderno.pdf,https://apisidra.ibge.gov.br/values/t/8880/n1/1/v/11711/p/202610/c11046/56734
