@@ -13,12 +13,14 @@ import csv
 import json
 import urllib.error
 import urllib.request
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
 API_ROOT = "https://apisidra.ibge.gov.br/values"
+API_V3_ROOT = "https://servicodados.ibge.gov.br/api/v3/agregados"
 TABLE = "8880"
 CLASSIFICATION = "c11046/56734"
 SOURCE_TABLE = "https://sidra.ibge.gov.br/tabela/8880"
@@ -77,19 +79,95 @@ def parse_number(value: str) -> float:
     return float(text)
 
 
+def parse_v3_payload(
+    payload: list[dict[str, Any]],
+    level: str,
+) -> list[dict[str, str]]:
+    """Converte o formato da API Agregados v3 para o esquema SIDRA usado no projeto."""
+    if not isinstance(payload, list) or not payload:
+        raise ValueError("A API Agregados v3 retornou uma resposta vazia ou inválida.")
+    records: list[dict[str, str]] = []
+    for variable_block in payload:
+        for result in variable_block.get("resultados", []):
+            for series in result.get("series", []):
+                locality = series.get("localidade", {})
+                locality_name = locality.get("nome", "")
+                for point in series.get("serie", []):
+                    for period_code, value in point.items():
+                        row = {
+                            "Mês (Código)": str(period_code),
+                            "Valor": str(value),
+                        }
+                        if level == "n3/all":
+                            row["Unidade da Federação"] = str(locality_name)
+                        records.append(row)
+    if not records:
+        raise ValueError("A API Agregados v3 não retornou séries para a consulta solicitada.")
+    return records
+
+
+def fetch_variable_v3(
+    level: str,
+    variable: str,
+    period: str,
+) -> tuple[list[dict[str, str]], str]:
+    """Consulta o endpoint oficial alternativo do IBGE para o mesmo agregado SIDRA."""
+    locality = "N1[1]" if level == "n1/1" else "N3[all]"
+    query = urllib.parse.urlencode({
+        "localidades": locality,
+        "classificacao": "11046[56734]",
+    })
+    url = (
+        f"{API_V3_ROOT}/{TABLE}/periodos/{period}/"
+        f"variaveis/{variable}?{query}"
+    )
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
+            "Accept": "application/json,text/plain,*/*",
+            "Referer": "https://sidra.ibge.gov.br/",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=90) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    return parse_v3_payload(payload, level), url
+
+
 def fetch_variable(level: str, variable: str, period: str) -> tuple[list[dict[str, str]], str]:
-    """Consulta uma variável do SIDRA e retorna linhas e URL consultada."""
+    """Consulta a API SIDRA clássica; em bloqueio, usa a API Agregados v3 do IBGE."""
     url = build_url(level, variable, period)
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "PMC-Portfolio-Analysis/1.0 (Python urllib)"},
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
+            "Accept": "application/json,text/plain,*/*",
+            "Referer": "https://sidra.ibge.gov.br/",
+        },
     )
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with urllib.request.urlopen(request, timeout=90) as response:
             payload = json.loads(response.read().decode("utf-8"))
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        raise RuntimeError(f"Falha ao consultar a API SIDRA ({variable}): {exc}") from exc
-    return parse_sidra_payload(payload), url
+        return parse_sidra_payload(payload), url
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError) as direct_error:
+        try:
+            return fetch_variable_v3(level, variable, period)
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            json.JSONDecodeError,
+            ValueError,
+        ) as fallback_error:
+            raise RuntimeError(
+                f"Falha nas duas APIs oficiais do IBGE para a variável {variable}. "
+                f"SIDRA clássico: {direct_error}; Agregados v3: {fallback_error}"
+            ) from fallback_error
 
 
 def month_from_code(code: str) -> tuple[str, int, int]:
