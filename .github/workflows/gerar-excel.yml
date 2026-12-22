@@ -11,6 +11,9 @@ on:
       - .github/workflows/gerar-excel.yml
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   gerar-entregaveis:
     runs-on: ubuntu-latest
