@@ -1,0 +1,19 @@
+# Excel e Power BI
+temp/
+~$*.xlsx
+*.pbix.autosave
+*.pbit.autosave
+*.tmp
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
