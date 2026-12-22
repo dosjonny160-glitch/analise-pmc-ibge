@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as described below."
+title: "Análise do comércio varejista brasileiro: Pesquisa Mensal de Comércio (PMC) — IBGE"
+type: software
+authors:
+  - family-names: Santos
+    given-names: Jonny
+    affiliation: "Independent portfolio project"
+repository-code: "https://github.com/dosjonny160-glitch/analise-pmc-ibge"
+license: MIT
+abstract: >-
+  Projeto de análise de dados sobre a evolução do volume de vendas do comércio
+  varejista brasileiro, com dados da Pesquisa Mensal de Comércio do IBGE,
+  preparação em Python, documentação metodológica, planilha Excel e arquivos
+  de apoio para Power BI.
+keywords:
+  - IBGE
+  - PMC
+  - SIDRA
+  - comércio varejista
+  - análise de dados
+  - Excel
+  - Power BI
