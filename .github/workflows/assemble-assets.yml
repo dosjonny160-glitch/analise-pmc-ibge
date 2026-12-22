@@ -32,7 +32,7 @@ jobs:
           staging = Path("staging/assets")
 
           def decode_parts(prefix: str) -> bytes:
-              parts = sorted(staging.glob(f"{prefix}-*.b64"))
+              parts = sorted(staging.glob(f"{prefix}-fixed-*.b64"))
               if not parts:
                   raise SystemExit(f"No staged parts found for {prefix}")
               encoded = "".join(part.read_text(encoding="ascii").strip() for part in parts)
@@ -51,7 +51,7 @@ jobs:
           Path("excel/Analise_PMC_IBGE.xlsx").write_bytes(workbook)
 
           preview = decode_parts("preview")
-          expected_preview = "382dc42a54fdd136e6956ab5d66d25502eecadc9639a576482a8d0d6e88c953b"
+          expected_preview = "ec2919e2fa8aa4b1fb90092b7eab7b7570f56df8a251a836b9731a751710abb7"
           actual_preview = hashlib.sha256(preview).hexdigest()
           if actual_preview != expected_preview:
               raise SystemExit(f"Preview SHA-256 mismatch: {actual_preview}")
