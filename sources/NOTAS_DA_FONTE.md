@@ -45,3 +45,8 @@ Essa interface não é a fonte estatística primária e não é apresentada como
 ## Limitações
 
 A PMC segue o universo e os critérios de seleção definidos pelo IBGE; não representa todos os estabelecimentos ou o comércio informal. O indicador utilizado é volume de vendas, não receita nominal. As séries conjunturais podem passar por revisões. Registre a data de extração e confira as diferenças sempre que atualizar os dados.
+
+
+## Atualizações via API SIDRA
+
+A atualização automatizada utiliza diretamente a API oficial do IBGE em https://apisidra.ibge.gov.br/ e registra, em cada linha extraída, a URL da consulta. O primeiro snapshot deste repositório teve etapa auxiliar documentada acima; atualizações subsequentes são obtidas pela API oficial e validadas contra os controles do caderno da PMC.
