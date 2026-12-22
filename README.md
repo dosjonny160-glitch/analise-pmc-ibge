@@ -141,6 +141,7 @@ analise-pmc-ibge/
 | [Resultados e insights](docs/05_resultados_e_insights.md) | Leitura dos indicadores nacionais e estaduais |
 | [Qualidade e validação](docs/06_qualidade_e_validacao.md) | Controles automatizados e totais de referência |
 | [Modelo Power BI](docs/07_modelo_power_bi.md) | Consultas, tipos, páginas e validações |
+| [Configuração do GitHub](docs/08_configuracao_github.md) | Descrição curta, website, tópicos e apresentação do repositório |
 | [Notas de fonte](sources/NOTAS_DA_FONTE.md) | Procedência, códigos SIDRA e limitações |
 | [Dados processados](data/processed/README.md) | Granularidade e conteúdo dos CSVs |
 | [Contribuição](CONTRIBUTING.md) | Padrões para manutenção e atualização |
