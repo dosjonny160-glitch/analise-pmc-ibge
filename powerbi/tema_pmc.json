@@ -1,0 +1,42 @@
+{
+  "name": "PMC IBGE - Azul e Teal",
+  "dataColors": [
+    "#1D6A96",
+    "#2A9D8F",
+    "#E9C46A",
+    "#E76F51",
+    "#6C7A89",
+    "#8AB6D6"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#1D6A96",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "color": {
+              "solid": {
+                "color": "#15324B"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#5B6770"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}
