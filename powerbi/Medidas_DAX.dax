@@ -1,0 +1,86 @@
+// Tabelas no modelo: Brasil_PMC e UF_PMC_Out2026.
+// As colunas de taxa armazenam valores percentuais (0,1 representa 0,1%).
+
+Último Período =
+MAX ( Brasil_PMC[data_referencia] )
+
+Variação M/M-1 (%) =
+VAR DataFinal = [Último Período]
+RETURN
+    CALCULATE (
+        MAX ( Brasil_PMC[variacao_mensal_ajustada_pct] ),
+        REMOVEFILTERS ( Brasil_PMC ),
+        Brasil_PMC[data_referencia] = DataFinal
+    )
+
+Variação Interanual (%) =
+VAR DataFinal = [Último Período]
+RETURN
+    CALCULATE (
+        MAX ( Brasil_PMC[variacao_interanual_pct] ),
+        REMOVEFILTERS ( Brasil_PMC ),
+        Brasil_PMC[data_referencia] = DataFinal
+    )
+
+Acumulado no Ano (%) =
+VAR DataFinal = [Último Período]
+RETURN
+    CALCULATE (
+        MAX ( Brasil_PMC[variacao_acumulada_ano_pct] ),
+        REMOVEFILTERS ( Brasil_PMC ),
+        Brasil_PMC[data_referencia] = DataFinal
+    )
+
+Acumulado em 12 Meses (%) =
+VAR DataFinal = [Último Período]
+RETURN
+    CALCULATE (
+        MAX ( Brasil_PMC[variacao_ultimos_12_meses_pct] ),
+        REMOVEFILTERS ( Brasil_PMC ),
+        Brasil_PMC[data_referencia] = DataFinal
+    )
+
+Variação M/M-1 por UF (%) =
+MAX ( UF_PMC_Out2026[variacao_mensal_ajustada_pct] )
+
+Variação Interanual por UF (%) =
+MAX ( UF_PMC_Out2026[variacao_interanual_pct] )
+
+Variação M/M-1 Ceará (%) =
+CALCULATE (
+    MAX ( UF_PMC_Out2026[variacao_mensal_ajustada_pct] ),
+    UF_PMC_Out2026[uf] = "CE"
+)
+
+Variação Interanual Ceará (%) =
+CALCULATE (
+    MAX ( UF_PMC_Out2026[variacao_interanual_pct] ),
+    UF_PMC_Out2026[uf] = "CE"
+)
+
+Diferença M/M-1 Ceará x Brasil (p.p.) =
+[Variação M/M-1 Ceará (%)] - [Variação M/M-1 (%)]
+
+Ranking M/M-1 da UF =
+RANKX (
+    ALL ( UF_PMC_Out2026[uf] ),
+    CALCULATE ( MAX ( UF_PMC_Out2026[variacao_mensal_ajustada_pct] ) ),
+    , DESC,
+    DENSE
+)
+
+UFs com Variação M/M-1 Positiva =
+COUNTROWS (
+    FILTER (
+        ALL ( UF_PMC_Out2026 ),
+        UF_PMC_Out2026[variacao_mensal_ajustada_pct] > 0
+    )
+)
+
+UFs com Variação Interanual Positiva =
+COUNTROWS (
+    FILTER (
+        ALL ( UF_PMC_Out2026 ),
+        UF_PMC_Out2026[variacao_interanual_pct] > 0
+    )
+)
