@@ -1,0 +1,19 @@
+campo,tipo,definicao,unidade
+data_referencia,Data (YYYY-MM-DD),Primeiro dia do mês de referência da observação.,Data
+ano,Inteiro,Ano de referência.,Ano
+mes_numero,Inteiro,Número do mês (1 a 12).,Mês
+mes,Texto,Nome do mês em português.,Texto
+mes_ano,Texto,"Rótulo abreviado do mês e ano, usado na visualização temporal.",Texto
+variacao_mensal_ajustada_pct,Decimal,"Variação do volume de vendas em relação ao mês imediatamente anterior, com ajuste sazonal (M/M-1).",%
+variacao_interanual_pct,Decimal,Variação do volume de vendas em relação ao mesmo mês do ano anterior (M/M-12).,%
+ranking_mensal,Inteiro,Posição da UF ordenada pela variação M/M-1 ajustada de outubro/2026.,Posição
+ranking_interanual,Inteiro,Posição da UF ordenada pela variação interanual de outubro/2026.,Posição
+uf,Texto,Sigla da Unidade da Federação.,Sigla
+unidade_federativa,Texto,Nome da Unidade da Federação.,Texto
+diferenca_mensal_vs_brasil_pp,Decimal,Variação M/M-1 da UF menos variação M/M-1 do Brasil.,p.p.
+diferenca_interanual_vs_brasil_pp,Decimal,Variação M/M-12 da UF menos variação M/M-12 do Brasil.,p.p.
+variacao_acumulada_ano_pct,Decimal,"Variação acumulada de janeiro ao mês de referência, contra o mesmo período do ano anterior.",%
+variacao_ultimos_12_meses_pct,Decimal,Variação acumulada nos últimos 12 meses contra os 12 meses imediatamente anteriores.,%
+fonte,Texto,Instituição e pesquisa responsáveis pela estatística.,Texto
+url_fonte,URL,Link para a publicação oficial do IBGE ou tabela SIDRA.,URL
+url_extracao,URL,Endereço utilizado para consultar ou extrair os dados deste snapshot.,URL
