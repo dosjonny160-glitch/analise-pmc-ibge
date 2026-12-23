@@ -12,11 +12,40 @@ import argparse
 import csv
 import json
 import math
+import time
 import urllib.error
 import urllib.request
 import urllib.parse
 from pathlib import Path
 from typing import Any
+
+TRANSIENT_HTTP_CODES = {403, 408, 425, 429, 500, 502, 503, 504}
+
+
+def read_json_with_retry(
+    request: urllib.request.Request,
+    timeout: int = 90,
+    attempts: int = 3,
+) -> Any:
+    """Lê uma resposta JSON com repetição limitada para falhas temporárias."""
+    if attempts < 1:
+        raise ValueError("attempts deve ser maior que zero.")
+
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code not in TRANSIENT_HTTP_CODES or attempt == attempts - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            if attempt == attempts - 1:
+                raise
+
+        # Espera curta e progressiva: 1s, 2s; não mantém o workflow preso.
+        time.sleep(min(2 ** attempt, 8))
+
+    raise RuntimeError("A leitura JSON terminou sem resposta e sem exceção.")
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
@@ -136,8 +165,7 @@ def fetch_variable_v3(
             "Referer": "https://sidra.ibge.gov.br/",
         },
     )
-    with urllib.request.urlopen(request, timeout=90) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    payload = read_json_with_retry(request, timeout=90, attempts=3)
     return parse_v3_payload(payload, level), url
 
 
@@ -156,8 +184,7 @@ def fetch_variable(level: str, variable: str, period: str) -> tuple[list[dict[st
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+        payload = read_json_with_retry(request, timeout=90, attempts=3)
         return parse_sidra_payload(payload), url
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError) as direct_error:
         try:
