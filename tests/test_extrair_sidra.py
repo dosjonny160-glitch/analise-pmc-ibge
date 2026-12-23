@@ -52,11 +52,11 @@ class SidraParserTests(unittest.TestCase):
             {"Mês (Código)": "202610", "Valor": "0,1"},
             {"Mês (Código)": "202610", "Valor": "0,2"},
         ]
-        with self.assertRaises(ValueError, match="mais de uma vez"):
+        with self.assertRaisesRegex(ValueError, "mais de uma vez"):
             index_by_month(records)
 
     def test_invalid_period_is_rejected_by_index(self):
-        with self.assertRaises(ValueError, match="Mês inválido"):
+        with self.assertRaisesRegex(ValueError, "Mês inválido"):
             index_by_month([{"Mês (Código)": "202613", "Valor": "0,1"}])
 
     def test_build_official_api_url(self):
