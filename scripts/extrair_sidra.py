@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import urllib.error
 import urllib.request
 import urllib.parse
@@ -76,7 +77,10 @@ def parse_number(value: str) -> float:
         raise ValueError(f"Valor ausente ou não numérico retornado pelo SIDRA: {value!r}")
     if "," in text:
         text = text.replace(".", "").replace(",", ".")
-    return float(text)
+    number = float(text)
+    if not math.isfinite(number):
+        raise ValueError(f"Valor não finito retornado pelo SIDRA: {value!r}")
+    return number
 
 
 def parse_v3_payload(
@@ -200,6 +204,11 @@ def index_by_month(records: list[dict[str, str]]) -> dict[str, float]:
     for row in records:
         code = row.get("Mês (Código)")
         if code:
+            if code in result:
+                raise ValueError(
+                    f"A API SIDRA retornou o período {code} mais de uma vez para a mesma consulta."
+                )
+            month_from_code(code)
             result[code] = parse_number(row["Valor"])
     if not result:
         raise ValueError("A resposta do SIDRA não retornou meses válidos.")
