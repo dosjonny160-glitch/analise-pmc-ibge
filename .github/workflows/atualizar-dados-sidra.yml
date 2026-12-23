@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   atualizar-pmc:
     runs-on: ubuntu-latest
@@ -48,4 +52,5 @@ jobs:
             exit 0
           fi
           git commit -m "data: refresh PMC from official SIDRA API"
+          git pull --rebase origin main
           git push origin main
