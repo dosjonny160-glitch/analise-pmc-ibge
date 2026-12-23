@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+import urllib.request
 from urllib.error import HTTPError
 from io import BytesIO
 
@@ -67,7 +68,7 @@ class SidraParserTests(unittest.TestCase):
 
 
     def test_read_json_retries_transient_forbidden_response(self):
-        request = __import__("urllib.request").request.Request("https://sidra.ibge.gov.br/teste")
+        request = urllib.request.Request("https://sidra.ibge.gov.br/teste")
 
         class FakeResponse:
             def __enter__(self):
