@@ -2,6 +2,7 @@ import unittest
 
 from scripts.extrair_sidra import (
     build_url,
+    index_by_month,
     month_from_code,
     parse_number,
     parse_sidra_payload,
@@ -38,6 +39,25 @@ class SidraParserTests(unittest.TestCase):
     def test_invalid_month_code_raises(self):
         with self.assertRaises(ValueError):
             month_from_code("202613")
+
+
+
+    def test_parse_non_finite_number_is_rejected(self):
+        for value in ("NaN", "Infinity", "-Infinity"):
+            with self.assertRaises(ValueError):
+                parse_number(value)
+
+    def test_duplicate_period_is_rejected(self):
+        records = [
+            {"Mês (Código)": "202610", "Valor": "0,1"},
+            {"Mês (Código)": "202610", "Valor": "0,2"},
+        ]
+        with self.assertRaises(ValueError, match="mais de uma vez"):
+            index_by_month(records)
+
+    def test_invalid_period_is_rejected_by_index(self):
+        with self.assertRaises(ValueError, match="Mês inválido"):
+            index_by_month([{"Mês (Código)": "202613", "Valor": "0,1"}])
 
     def test_build_official_api_url(self):
         url = build_url("n1/1", "11708", "202101-202610")
