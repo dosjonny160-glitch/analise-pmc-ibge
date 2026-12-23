@@ -1,4 +1,8 @@
 import unittest
+from unittest.mock import patch
+
+from urllib.error import HTTPError
+from io import BytesIO
 
 from scripts.extrair_sidra import (
     build_url,
@@ -6,6 +10,7 @@ from scripts.extrair_sidra import (
     month_from_code,
     parse_number,
     parse_sidra_payload,
+    read_json_with_retry,
 )
 
 
@@ -58,6 +63,43 @@ class SidraParserTests(unittest.TestCase):
     def test_invalid_period_is_rejected_by_index(self):
         with self.assertRaisesRegex(ValueError, "Mês inválido"):
             index_by_month([{"Mês (Código)": "202613", "Valor": "0,1"}])
+
+
+
+    def test_read_json_retries_transient_forbidden_response(self):
+        request = __import__("urllib.request").request.Request("https://sidra.ibge.gov.br/teste")
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback):
+                return False
+
+            def read(self):
+                return b'{"ok": true}'
+
+        forbidden = HTTPError(
+            request.full_url, 403, "Forbidden", hdrs=None, fp=BytesIO(b"blocked")
+        )
+        with patch(
+            "urllib.request.urlopen",
+            side_effect=[forbidden, FakeResponse()],
+        ), patch("scripts.extrair_sidra.time.sleep") as sleep:
+            result = read_json_with_retry(request, attempts=2)
+
+        self.assertEqual(result, {"ok": True})
+        sleep.assert_called_once_with(1)
+
+    def test_read_json_does_not_retry_non_transient_http_errors(self):
+        request = __import__("urllib.request").request.Request("https://sidra.ibge.gov.br/teste")
+        not_found = HTTPError(
+            request.full_url, 404, "Not Found", hdrs=None, fp=BytesIO(b"missing")
+        )
+        with patch("urllib.request.urlopen", side_effect=not_found) as urlopen:
+            with self.assertRaises(HTTPError):
+                read_json_with_retry(request, attempts=3)
+        urlopen.assert_called_once()
 
     def test_build_official_api_url(self):
         url = build_url("n1/1", "11708", "202101-202610")
